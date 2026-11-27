@@ -5,30 +5,48 @@
 ## Требования
 
 - Node.js 20+ (рекомендуется 22)
-- PostgreSQL 16+
+- PostgreSQL 16+ **или** [Prisma Dev](https://www.prisma.io/docs/postgres/database/prisma-dev) (без Docker)
 
 ## Первый запуск
 
 ```bash
 cd platform
 cp .env.example .env
-# отредактируй DATABASE_URL и AUTH_SECRET
-
 npm install
-npx prisma migrate dev --name init
+
+# Вариант A — без Docker (рекомендуется на Windows, если нет Docker Desktop):
+npm run db:up
+npx prisma dev ls    # при необходимости поправь порт в DATABASE_URL (TCP, часто 51214)
+npx prisma migrate deploy
+
+# Вариант B — Docker:
+# docker compose up -d
+# DATABASE_URL с портом 5432 (см. docker-compose.yml)
+
 npm run dev
 ```
 
-## Локальные адреса кабинетов
+**Prisma Studio** (таблица пользователей и сессий в браузере):
 
-Один процесс `next dev` (порт **3000**). Браузер понимает поддомены `*.localhost` без hosts-файла:
+```bash
+npm run db:studio
+```
 
-| URL | Кабинет |
+Откроется http://localhost:5555 — смотрите модели `User` и `Session`.
+
+## Локальные адреса
+
+**Вход ученика** — с главного лендинга (кнопка «Вход» в шапке), не с корня `student.*`. Лендинг: `pnpm dev` в `../лендинг ботанёнок/` (порт **8443**), в `.env` задай `VITE_STUDENT_APP_URL` на ваш `next dev`.
+
+Платформа — один процесс `next dev` (порт **3000**). Поддомены `*.localhost` работают без hosts-файла:
+
+| URL | Назначение |
 | --- | --- |
-| [http://student.localhost:3000](http://student.localhost:3000) | Ученик |
+| [http://localhost:8443](http://localhost:8443) | Лендинг (главный домен) |
+| [http://student.localhost:3000/login](http://student.localhost:3000/login) | Вход (переход с лендинга) |
 | [http://teacher.localhost:3000](http://teacher.localhost:3000) | Преподаватель |
 | [http://admin.localhost:3000](http://admin.localhost:3000) | Администратор |
-| [http://localhost:3000](http://localhost:3000) | Подсказка со ссылками (не прод) |
+| [http://localhost:3000](http://localhost:3000) | Подсказка для разработки |
 
 **Как это устроено:** `middleware.ts` читает `Host` и внутренне перенаправляет запросы в `app/(student)`, `app/(teacher)` или `app/(admin)`.
 

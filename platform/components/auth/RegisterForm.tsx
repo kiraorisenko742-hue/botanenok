@@ -1,7 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
-import { signIn } from "next-auth/react";
+import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import {
@@ -17,26 +16,20 @@ export function RegisterForm() {
   const next = safeRelativeNextPath(searchParams.get("next"), "/courses");
   const [state, formAction, pending] = useActionState(registerStudent, initialState);
 
-  useEffect(() => {
-    if (!state.ok) return;
-
-    const emailInput = document.querySelector<HTMLInputElement>('input[name="email"]');
-    const passwordInput = document.querySelector<HTMLInputElement>('input[name="password"]');
-    const email = emailInput?.value ?? "";
-    const password = passwordInput?.value ?? "";
-
-    void signIn("credentials", { email, password, redirect: false }).then((result) => {
-      if (!result?.error) {
-        window.location.href = next;
-      }
-    });
-  }, [state.ok, next]);
-
   return (
     <form action={formAction} className="flex flex-col gap-4">
+      <input type="hidden" name="next" value={next} />
       {state.message ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
           {state.message}
+          {state.emailTaken ? (
+            <>
+              {" "}
+              <a href="/login" className="font-medium text-emerald-800 underline">
+                Войти
+              </a>
+            </>
+          ) : null}
         </p>
       ) : null}
 

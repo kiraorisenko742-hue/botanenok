@@ -1,20 +1,17 @@
-import { LoginPanel } from "@/components/auth/LoginPanel";
-import { handleLoginPageAccess } from "@/lib/auth/login-page";
+import { LoginPageContent } from "@/components/auth/LoginPageContent";
 
 type PageProps = {
   searchParams: Promise<{ next?: string; error?: string }>;
 };
 
-export default async function StudentLoginPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-  const access = await handleLoginPageAccess("STUDENT", params.next);
-
+export default function StudentLoginPage({ searchParams }: PageProps) {
   return (
-    <LoginPanel
+    <LoginPageContent
       cabinet="student"
       title="Вход"
+      expectedRole="STUDENT"
+      searchParams={searchParams}
       showRegisterLink
-      showWrongCabinet={params.error === "wrong_cabinet" || access.sessionConflict}
     />
   );
 }

@@ -9,6 +9,8 @@ type LoginPanelProps = {
   title: string;
   showRegisterLink?: boolean;
   showWrongCabinet?: boolean;
+  backHref?: string;
+  backLabel?: string;
 };
 
 export function LoginPanel({
@@ -16,9 +18,16 @@ export function LoginPanel({
   title,
   showRegisterLink,
   showWrongCabinet,
+  backHref,
+  backLabel,
 }: LoginPanelProps) {
   return (
-    <AuthShell title={title} subtitle="Вход по email и паролю">
+    <AuthShell
+      title={title}
+      subtitle="Вход по email и паролю"
+      backHref={backHref}
+      backLabel={backLabel}
+    >
       <Suspense fallback={<p className="text-sm text-zinc-500">Загрузка…</p>}>
         <LoginForm
           cabinet={cabinet}

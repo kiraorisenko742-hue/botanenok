@@ -5,13 +5,14 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import { auth } from "@/lib/auth";
+import { landingUrl } from "@/lib/landing";
 import { safeRelativeNextPath } from "@/lib/safe-next";
 
 type PageProps = {
   searchParams: Promise<{ next?: string }>;
 };
 
-export default async function StudentRegisterPage({ searchParams }: PageProps) {
+async function RegisterPageContent({ searchParams }: PageProps) {
   await connection();
   const params = await searchParams;
   const session = await auth();
@@ -20,10 +21,27 @@ export default async function StudentRegisterPage({ searchParams }: PageProps) {
   }
 
   return (
-    <AuthShell title="Регистрация" subtitle="Аккаунт ученика для оплаты и доступа к курсу">
+    <AuthShell
+      title="Регистрация"
+      subtitle="Аккаунт ученика для оплаты и доступа к курсу"
+      backHref={landingUrl()}
+      backLabel="На лендинг"
+    >
       <Suspense>
         <RegisterForm />
       </Suspense>
     </AuthShell>
+  );
+}
+
+export default function StudentRegisterPage({ searchParams }: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <p className="px-6 py-12 text-center text-sm text-zinc-500">Загрузка…</p>
+      }
+    >
+      <RegisterPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }

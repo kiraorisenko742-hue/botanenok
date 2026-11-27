@@ -96,8 +96,20 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <a
+            href={LINKS.login}
+            className="hidden h-11 items-center rounded-full border-2 border-[#2D8F53] px-4 text-sm font-semibold text-[#2D8F53] transition-colors hover:bg-[#D5FFE6] sm:inline-flex md:px-5"
+          >
+            Вход
+          </a>
           <a href="#buy" className="button-primary h-11 px-4 text-sm md:px-6">
             Записаться
+          </a>
+          <a
+            href={LINKS.login}
+            className="inline-flex h-11 items-center rounded-full border-2 border-[#2D8F53] px-3 text-xs font-semibold text-[#2D8F53] sm:hidden"
+          >
+            Вход
           </a>
           <button
             className="icon-button lg:hidden"
@@ -124,6 +136,13 @@ function Header() {
               {item.label}
             </a>
           ))}
+          <a
+            href={LINKS.login}
+            onClick={() => setOpen(false)}
+            className="rounded-2xl px-4 py-3 font-semibold text-[#2D8F53] hover:bg-[#D5FFE6]"
+          >
+            Вход
+          </a>
         </nav>
       )}
     </header>
@@ -954,6 +973,7 @@ function Footer() {
               ["Как устроено обучение", "#structure"],
               ["Тарифы", "#pricing"],
               ["FAQ", "#faq"],
+              ["Вход в кабинет", LINKS.login],
             ].map(([label, href]) => (
               <a key={label} href={href} className="footer-link">
                 {label}

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { signIn } from "next-auth/react";
+import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { WrongCabinetNotice } from "@/components/auth/WrongCabinetNotice";
+import { loginStudent, type LoginStudentState } from "@/lib/actions/login-student";
 import { AUTH_ERROR } from "@/lib/auth/types";
 import type { Cabinet } from "@/lib/cabinet";
 import { safeRelativeNextPath } from "@/lib/safe-next";
@@ -15,18 +15,20 @@ type LoginFormProps = {
   initialWrongCabinet?: boolean;
 };
 
-function loginErrorMessage(code: string | null): string | null {
+const initialState: LoginStudentState = { ok: false };
+
+function loginErrorMessage(code: string | null | undefined): string | null {
   switch (code) {
     case AUTH_ERROR.INVALID:
       return "Неверный email или пароль";
     case AUTH_ERROR.WRONG_CABINET:
       return "Неверный email или пароль";
-    case AUTH_ERROR.BLOCKED:
-      return "Аккаунт заблокирован. Напишите в поддержку.";
     case AUTH_ERROR.RATE_LIMIT:
       return "Слишком много попыток. Подождите и попробуйте снова.";
     case "wrong_session":
       return "Вы вошли под другой ролью. Выйдите и войдите снова.";
+    case "cabinet_not_ready":
+      return "Вход в этот кабинет на этом этапе недоступен";
     default:
       return code ? "Не удалось войти. Попробуйте снова." : null;
   }
@@ -39,50 +41,26 @@ export function LoginForm({
 }: LoginFormProps) {
   const searchParams = useSearchParams();
   const next = safeRelativeNextPath(searchParams.get("next"));
-  const [pending, setPending] = useState(false);
-  const [wrongCabinet, setWrongCabinet] = useState(
-    initialWrongCabinet || searchParams.get("error") === AUTH_ERROR.WRONG_CABINET,
-  );
-  const [error, setError] = useState<string | null>(
-    loginErrorMessage(
-      searchParams.get("error") === AUTH_ERROR.WRONG_CABINET
-        ? null
-        : searchParams.get("error"),
-    ),
-  );
+  const [state, formAction, pending] = useActionState(loginStudent, initialState);
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending(true);
-    setError(null);
+  const wrongCabinet =
+    initialWrongCabinet ||
+    searchParams.get("error") === AUTH_ERROR.WRONG_CABINET ||
+    state.error === AUTH_ERROR.WRONG_CABINET;
 
-    const formData = new FormData(event.currentTarget);
-    const email = String(formData.get("email") ?? "");
-    const password = String(formData.get("password") ?? "");
-
-    const result = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-    });
-
-    setPending(false);
-
-    if (result?.error) {
-      if (result.error === AUTH_ERROR.WRONG_CABINET) {
-        setWrongCabinet(true);
-        setError(null);
-        return;
-      }
-      setError(loginErrorMessage(result.error));
-      return;
-    }
-
-    window.location.href = next;
-  }
+  const error =
+    wrongCabinet && state.error === AUTH_ERROR.WRONG_CABINET
+      ? null
+      : loginErrorMessage(
+          state.error ??
+            (searchParams.get("error") === AUTH_ERROR.WRONG_CABINET
+              ? null
+              : searchParams.get("error")),
+        );
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form action={formAction} className="flex flex-col gap-4">
+      <input type="hidden" name="next" value={next} />
       {wrongCabinet ? <WrongCabinetNotice currentCabinet={cabinet} /> : null}
       {error ? (
         <p

@@ -1,4 +1,7 @@
+const LANDING_URL = process.env.LANDING_URL ?? "http://localhost:8443";
+
 const DEV_URLS = [
+  { label: "Лендинг (главный домен, вход с шапки)", href: LANDING_URL },
   { label: "Кабинет ученика", href: "http://student.localhost:3000" },
   { label: "Кабинет преподавателя", href: "http://teacher.localhost:3000" },
   { label: "Кабинет администратора", href: "http://admin.localhost:3000" },

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { signOut } from "@/lib/auth";
+
+import { logoutAction } from "@/lib/actions/logout";
 
 type CabinetHeaderProps = {
   title: string;
@@ -22,12 +23,7 @@ export async function CabinetHeader({ title, userLabel, nav }: CabinetHeaderProp
               {nav.label}
             </Link>
           ) : null}
-          <form
-            action={async () => {
-              "use server";
-              await signOut({ redirectTo: "/login" });
-            }}
-          >
+          <form action={logoutAction}>
             <button
               type="submit"
               className="rounded-lg border border-zinc-300 px-3 py-1.5 text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"

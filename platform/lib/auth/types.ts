@@ -1,5 +1,4 @@
 import type { UserRole } from "@prisma/client";
-import type { DefaultSession } from "next-auth";
 
 export type SessionUser = {
   id: string;
@@ -9,14 +8,6 @@ export type SessionUser = {
   firstName: string;
   lastName: string;
 };
-
-declare module "next-auth" {
-  interface Session {
-    user: SessionUser & DefaultSession["user"];
-  }
-
-  interface User extends SessionUser {}
-}
 
 export const AUTH_ERROR = {
   INVALID: "invalid_credentials",

@@ -245,8 +245,14 @@ export const FAQS = [
   ],
 ] as const;
 
+/** Кабинет ученика (поддомен). Вход и оплата — только здесь, не на лендинге. */
+const studentApp =
+  import.meta.env.VITE_STUDENT_APP_URL ?? "http://student.localhost:3000";
+
 export const LINKS = {
-  checkout: "#buy",
+  studentApp,
+  login: `${studentApp}/login`,
+  checkout: `${studentApp}/checkout`,
   social: { telegram: "#", tiktok: "#" },
   documents: [
     ["Публичная оферта", "#"],

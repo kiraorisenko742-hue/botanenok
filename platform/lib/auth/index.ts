@@ -1,5 +1,16 @@
-import NextAuth from "next-auth";
+import type { SessionUser } from "./types";
+import { resolveSessionFromRequest, revokeCurrentSession } from "@/lib/session/store";
 
-import { authConfig } from "./config";
+export type AppSession = {
+  user: SessionUser;
+};
 
-export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);
+export async function auth(): Promise<AppSession | null> {
+  const user = await resolveSessionFromRequest();
+  if (!user) return null;
+  return { user };
+}
+
+export async function signOut(): Promise<void> {
+  await revokeCurrentSession();
+}

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import type { UserRole } from "@prisma/client";
 
@@ -10,6 +11,7 @@ export async function handleLoginPageAccess(
   expectedRole: UserRole,
   nextParam: string | null | undefined,
 ) {
+  await connection();
   const session = await auth();
   if (!session?.user) {
     return { sessionConflict: false as const };
