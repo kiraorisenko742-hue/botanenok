@@ -1,0 +1,9 @@
+{
+  "fonts": [
+    { "family": "Onest", "style": "Bold" },
+    { "family": "Onest", "style": "Light" },
+    { "family": "Onest", "style": "Medium" },
+    { "family": "Onest", "style": "Regular" },
+    { "family": "Onest", "style": "SemiBold" }
+  ]
+}

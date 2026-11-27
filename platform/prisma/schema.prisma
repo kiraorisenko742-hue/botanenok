@@ -1,0 +1,35 @@
+// Модели по docs/SPEC.md, раздел 4. Добавляем по этапам.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  publicId     Int        @unique @default(autoincrement())
+  role         UserRole
+  email        String     @unique
+  phone        String?
+  firstName    String
+  lastName     String
+  passwordHash String
+  status       UserStatus @default(ACTIVE)
+  consentAt    DateTime?
+  createdAt    DateTime   @default(now())
+}

@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Onest:Bold";
+  src: url("https://static.figma.com/font/Onest_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Onest:Light";
+  src: url("https://static.figma.com/font/Onest_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Onest:Medium";
+  src: url("https://static.figma.com/font/Onest_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Onest:Regular";
+  src: url("https://static.figma.com/font/Onest_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Onest:SemiBold";
+  src: url("https://static.figma.com/font/Onest_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+@layer base {
+  :root {
+    color: #1b2b22;
+    background: #2d8f53;
+    font-family: "Onest:Regular", Onest, sans-serif;
+    font-synthesis: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: #2d8f53;
+  }
+
+  h1,
+  h2,
+  h3,
+  strong {
+    font-family: "Onest:Bold", Onest, sans-serif;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  h3 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ff754b;
+    outline-offset: 3px;
+  }
+
+  section,
+  #contacts {
+    scroll-margin-top: 96px;
+  }
+}
+
+@layer components {
+  .section-shell {
+    width: min(100% - 24px, 1200px);
+    margin-inline: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .section-card {
+    border-radius: 24px;
+    background: #d5ffe6;
+    padding: 24px;
+  }
+
+  .button-primary,
+  .button-dark,
+  .button-secondary {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding-inline: 24px;
+    font-family: "Onest:Bold", Onest, sans-serif;
+    font-weight: 700;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 100ms ease;
+  }
+
+  .button-primary {
+    background: #ff754b;
+    color: #1b2b22;
+  }
+
+  .button-primary:hover {
+    background: #d76441;
+    color: #f1fff7;
+  }
+
+  .button-dark {
+    background: #1b2b22;
+    color: #f1fff7;
+  }
+
+  .button-dark:hover {
+    background: #2d8f53;
+  }
+
+  .button-secondary {
+    border: 2px solid #2d8f53;
+    color: #2d8f53;
+  }
+
+  .button-secondary:hover {
+    background: #2d8f53;
+    color: #f1fff7;
+  }
+
+  .button-primary:active,
+  .button-dark:active,
+  .button-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .icon-button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 999px;
+    background: #d5ffe6;
+    color: #1b2b22;
+    transition: background-color 180ms ease;
+  }
+
+  .icon-button:hover {
+    background: #8af0b2;
+  }
+
+  .text-link {
+    min-height: 44px;
+    color: #2d8f53;
+    font-family: "Onest:SemiBold", Onest, sans-serif;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .media-fallback {
+    display: flex;
+    min-height: 280px;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 24px;
+    background: #d5ffe6;
+    font-weight: 700;
+  }
+
+  .feature-window {
+    --cards: 1.1;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .feature-track {
+    display: flex;
+    gap: 16px;
+    transition: transform 300ms ease;
+  }
+
+  .feature-card {
+    position: relative;
+    min-width: calc((100% - (var(--cards) - 1) * 16px) / var(--cards));
+    min-height: 250px;
+    border-radius: 24px;
+    background: #f1fff7;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(45, 143, 83, 0.15);
+  }
+
+  .footer-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-social {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 2px solid #8af0b2;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .section-card {
+    border-radius: 32px;
+    padding: 48px;
+  }
+
+  .feature-window {
+    --cards: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-card {
+    padding: 64px;
+  }
+
+  .feature-window {
+    --cards: 3;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes reward {
+  from {
+    width: 71.4%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "resolved": [
+    {
+      "family": "Onest",
+      "style": "Bold",
+      "font_style": "normal",
+      "font_weight": 700,
+      "format": "woff2",
+      "location": {
+        "type": "url",
+        "value": "https://static.figma.com/font/Onest_wght__1"
+      }
+    },
+    {
+      "family": "Onest",
+      "style": "Light",
+      "font_style": "normal",
+      "font_weight": 300,
+      "format": "woff2",
+      "location": {
+        "type": "url",
+        "value": "https://static.figma.com/font/Onest_wght__1"
+      }
+    },
+    {
+      "family": "Onest",
+      "style": "Medium",
+      "font_style": "normal",
+      "font_weight": 500,
+      "format": "woff2",
+      "location": {
+        "type": "url",
+        "value": "https://static.figma.com/font/Onest_wght__1"
+      }
+    },
+    {
+      "family": "Onest",
+      "style": "Regular",
+      "font_style": "normal",
+      "font_weight": 400,
+      "format": "woff2",
+      "location": {
+        "type": "url",
+        "value": "https://static.figma.com/font/Onest_wght__1"
+      }
+    },
+    {
+      "family": "Onest",
+      "style": "SemiBold",
+      "font_style": "normal",
+      "font_weight": 600,
+      "format": "woff2",
+      "location": {
+        "type": "url",
+        "value": "https://static.figma.com/font/Onest_wght__1"
+      }
+    }
+  ],
+  "blocked": []
+}

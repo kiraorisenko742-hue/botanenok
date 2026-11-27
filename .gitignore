@@ -1,0 +1,35 @@
+﻿# Зависимости
+node_modules/
+
+# Результаты сборки и кэш
+.next/
+out/
+dist/
+build/
+.vite/
+.cache/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Секреты. Пример настроек .env.example публиковать можно.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Архивы
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Журналы и служебные файлы системы
+*.log
+.DS_Store
+Thumbs.db
+
+# Локальные настройки хостинга
+.vercel/
