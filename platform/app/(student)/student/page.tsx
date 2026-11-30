@@ -13,6 +13,7 @@ async function StudentHomeContent() {
   }
 
   redirect(landingUrl());
+  return null;
 }
 
 export default function StudentHomePage() {
