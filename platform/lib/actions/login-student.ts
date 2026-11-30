@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { z } from "zod";
 
-import { CABINET_ROLE, resolveCabinetFromHost } from "@/lib/cabinet";
+import { CABINET_ROLE, resolveCabinetFromHeaders } from "@/lib/cabinet";
 import { verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 import { consumeRateLimit, rateLimitKey } from "@/lib/rate-limit";
@@ -34,7 +34,7 @@ export async function loginStudent(
   formData: FormData,
 ): Promise<LoginStudentState> {
   const headerStore = await headers();
-  const cabinet = resolveCabinetFromHost(headerStore.get("host"));
+  const cabinet = resolveCabinetFromHeaders(headerStore);
   if (cabinet !== "student") {
   // TODO: вход teacher/admin — следующий этап
     return { ok: false, error: "cabinet_not_ready" };

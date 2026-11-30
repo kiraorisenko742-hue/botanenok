@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { cabinetRoutePrefix, resolveCabinetFromHost } from "@/lib/cabinet";
+import { cabinetRoutePrefix, resolveCabinetFromHeaders } from "@/lib/cabinet";
 
 const INTERNAL_PREFIXES = ["/student", "/teacher", "/admin"] as const;
 
@@ -12,8 +12,7 @@ function isInternalCabinetPath(pathname: string): boolean {
 }
 
 export function middleware(request: NextRequest) {
-  const host = request.headers.get("host");
-  const cabinet = resolveCabinetFromHost(host);
+  const cabinet = resolveCabinetFromHeaders(request.headers);
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/api/")) {

@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import {
   CABINET_ROLE,
   cabinetLabel,
-  resolveCabinetFromHost,
+  resolveCabinetFromHeaders,
   ROLE_CABINET,
   type Cabinet,
 } from "@/lib/cabinet";
@@ -13,8 +13,7 @@ import { auth } from "@/lib/auth";
 import { cabinetLoginUrl } from "@/lib/urls";
 
 export async function getCabinetFromHeaders(): Promise<Cabinet | null> {
-  const host = (await headers()).get("host");
-  return resolveCabinetFromHost(host);
+  return resolveCabinetFromHeaders(await headers());
 }
 
 export async function requireCabinetRole(role: UserRole) {

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { z } from "zod";
 
-import { resolveCabinetFromHost } from "@/lib/cabinet";
+import { resolveCabinetFromHeaders } from "@/lib/cabinet";
 import { hashPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 import { consumeRateLimit, rateLimitKey } from "@/lib/rate-limit";
@@ -45,7 +45,7 @@ export async function registerStudent(
   formData: FormData,
 ): Promise<RegisterStudentState> {
   const headerStore = await headers();
-  const cabinet = resolveCabinetFromHost(headerStore.get("host"));
+  const cabinet = resolveCabinetFromHeaders(headerStore);
   if (cabinet !== "student") {
     return { ok: false, message: "Регистрация доступна только в кабинете ученика" };
   }
