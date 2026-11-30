@@ -245,9 +245,28 @@ export const FAQS = [
   ],
 ] as const;
 
-/** Кабинет ученика (поддомен). Вход и оплата — только здесь, не на лендинге. */
-const studentApp =
-  import.meta.env.VITE_STUDENT_APP_URL ?? "http://student.localhost:3000";
+/** Локальный кабинет. Используется только при `vite dev`, если переменная не задана. */
+const LOCAL_STUDENT_APP = "http://student.localhost:3000";
+/** Опубликованный кабинет, пока нет student.botanenok.ru. */
+const PUBLISHED_STUDENT_APP = "https://botanenok-production.up.railway.app";
+
+function isLocalHost(url: string): boolean {
+  try {
+    const hostname = new URL(url).hostname;
+    return hostname === "localhost" || hostname.endsWith(".localhost");
+  } catch {
+    return false;
+  }
+}
+
+/** VITE_STUDENT_APP_URL подставляется при сборке и может позже указать на student.botanenok.ru. */
+function studentAppBase(): string {
+  const configured = import.meta.env.VITE_STUDENT_APP_URL?.trim().replace(/\/$/, "") ?? "";
+  if (configured && !(import.meta.env.PROD && isLocalHost(configured))) return configured;
+  return import.meta.env.DEV ? LOCAL_STUDENT_APP : PUBLISHED_STUDENT_APP;
+}
+
+const studentApp = studentAppBase();
 
 export const LINKS = {
   studentApp,
